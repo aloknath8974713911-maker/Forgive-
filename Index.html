@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>I'm Sorry</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+color:white;
+}
+
+.container{
+background:rgba(0,0,0,0.5);
+padding:30px;
+border-radius:20px;
+max-width:500px;
+position:relative;
+}
+
+button{
+padding:12px 25px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#4CAF50;
+color:white;
+}
+
+.no{
+background:#ff5252;
+color:white;
+position:absolute;
+}
+
+/* floating hearts */
+
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+img{
+width:220px;
+border-radius:15px;
+margin:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>I'm Really Sorry</h1>
+
+<p>
+You mean a lot to me.<br>
+I never wanted to hurt you.<br>
+Can you forgive me? ❤️
+</p>
+
+<button id="yesBtn" class="yes" onclick="forgive()">Yes</button>
+<button class="no" onmouseover="runAway(this)" onclick="noClicked()">No</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+/* floating hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(10+Math.random()*20)+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+
+
+/* YES button */
+
+function forgive(){
+
+document.getElementById("result").innerHTML =
+"<h2>I Love You ❤️</h2>" +
+"<img src='https://i.postimg.cc/wjzRr7VM/IMG-20260309-215410-HDR.jpg'>" +
+"<img src='https://i.postimg.cc/wjzRr7VM/IMG-20260309-215410-HDR.jpg'>";
+
+}
+
+
+/* NO button runs away */
+
+function runAway(btn){
+
+btn.style.top = Math.random()*300 + "px";
+btn.style.left = Math.random()*300 + "px";
+
+}
+
+
+/* if NO somehow clicked */
+
+function noClicked(){
+
+document.getElementById("result").innerHTML =
+"<h3>Nice try... but you cannot say no 😭❤️</h3>";
+
+document.getElementById("yesBtn").style.transform="scale(1.8)";
+
+}
+
+</script>
+
+</body>
+  </html>
